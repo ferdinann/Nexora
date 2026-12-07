@@ -1,0 +1,100 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect } from 'react';
+import { MessageSquare } from 'lucide-react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { ServicesSection } from './components/ServicesSection';
+import { WhyUsSection } from './components/WhyUsSection';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
+import { ServiceId, ServiceSelection } from './types';
+import { AGENCY_INFO } from './data';
+import { initAnalytics, trackPageView, setupScrollDepthTracking, trackEvent } from './lib/analytics';
+
+export default function App() {
+  const [serviceSelection, setServiceSelection] = useState<ServiceSelection | null>(null);
+
+  useEffect(() => {
+    initAnalytics();
+    trackPageView();
+    const cleanupScroll = setupScrollDepthTracking();
+    return () => {
+      cleanupScroll();
+    };
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleConsultClick = () => {
+    scrollToSection('kontak');
+  };
+
+  const handleSelectService = (serviceId: ServiceId | 'all', note?: string) => {
+    setServiceSelection((prev) => ({
+      serviceId,
+      note,
+      seq: (prev?.seq ?? 0) + 1,
+    }));
+    scrollToSection('kontak');
+  };
+
+  return (
+    <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans selection:bg-blue-700 selection:text-white relative">
+      {/* Top Navbar */}
+      <Navbar onConsultClick={handleConsultClick} />
+
+      {/* Main Content Sections */}
+      <main className="flex-1">
+        {/* 1. Hero Section */}
+        <Hero onConsultClick={handleConsultClick} />
+
+        {/* 2. Services & Pricing Section */}
+        <ServicesSection onSelectService={handleSelectService} />
+
+        {/* 3. Why Us & Simple Workflow Section */}
+        <WhyUsSection onConsultClick={handleConsultClick} />
+
+        {/* 4. Contact & Consultation Section */}
+        <ContactSection serviceSelection={serviceSelection} />
+      </main>
+
+      {/* Floating WhatsApp Quick Consultation Action Button */}
+      <aside
+        id="floating-whatsapp-container"
+        className="fixed bottom-6 right-6 z-40 hidden sm:block"
+      >
+        <a
+          id="floating-whatsapp-button"
+          href={`https://wa.me/${AGENCY_INFO.whatsappNumber}?text=${encodeURIComponent(
+            'Halo Nexora, saya ingin tanya-tanya mengenai layanan website atau perapian data untuk usaha saya.'
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent('whatsapp_click', {
+              button_name: 'Chat WhatsApp Floating',
+              location: 'floating_button',
+            })
+          }
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-md transition-colors"
+          aria-label="Chat Cepat via WhatsApp"
+        >
+          <MessageSquare className="w-4 h-4" />
+          <span>Chat WhatsApp</span>
+        </a>
+      </aside>
+
+      {/* Footer */}
+      <Footer />
+    </div>
+  );
+}
