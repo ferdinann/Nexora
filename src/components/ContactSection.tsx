@@ -32,7 +32,6 @@ const SERVICE_LABEL_MAP: Record<string, string> = {
   'web-dev': 'Pembuatan Website Usaha',
   'data-bi': 'Dashboard & Laporan Bisnis',
   'data-labeling': 'Penyortiran & Pelabelan Data',
-  'ai-automation': 'Balas Chat WhatsApp Otomatis',
   'all': 'Paket Gabungan / Konsultasi Umum',
 };
 
@@ -590,7 +589,6 @@ GARANSI & PENDAMPINGAN:
                         <option value="web-dev">Pembuatan Website Usaha</option>
                         <option value="data-bi">Dashboard &amp; Laporan Bisnis</option>
                         <option value="data-labeling">Penyortiran &amp; Pelabelan Data</option>
-                        <option value="ai-automation">Balas Chat WhatsApp Otomatis</option>
                         <option value="all">Paket Gabungan / Belum Yakin</option>
                       </select>
                     </div>
