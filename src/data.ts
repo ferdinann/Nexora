@@ -3,9 +3,9 @@ import { ServiceItem, Advantage, WorkflowStep } from './types';
 export const AGENCY_INFO = {
   name: 'Nexora',
   shortName: 'Nexora',
-  tagline: 'Solusi Praktis Website, Data & Chat Otomatis untuk Bisnis Anda',
+  tagline: 'Solusi Praktis Website, Data & AI Bisnis untuk Usaha Anda',
   description:
-    'Kami membantu pemilik usaha mengurus kebutuhan digital tanpa istilah rumit: pembuatan website usaha, perapian data Excel, dashboard laporan penjualan di HP, hingga balas chat WhatsApp otomatis.',
+    'Kami membantu pemilik usaha mengurus kebutuhan digital tanpa istilah rumit: pembuatan website usaha, perapian data Excel, dashboard laporan penjualan di HP, hingga pembuatan AI untuk klasifikasi, clustering, dan prediksi bisnis.',
   email: 'nexoraofficially0@gmail.com',
   phone: '+62 822-9408-7465',
   whatsappNumber: '6282294087465',
@@ -15,8 +15,8 @@ export const AGENCY_INFO = {
 };
 
 export const HERO_METRICS = [
-  { value: 'Mulai Rp 150 rb', label: 'Rapikan & Sortir Data' },
-  { value: 'Mulai Rp 300 rb', label: 'Pembuatan Website Usaha' },
+  { value: 'Mulai Rp 100 rb', label: 'Rapikan & Sortir Data' },
+  { value: 'Mulai Rp 200 rb', label: 'Pembuatan Website Usaha' },
   { value: '2–7 Hari Kerja', label: 'Pengerjaan Cepat & Terukur' },
   { value: '30 Hari', label: 'Garansi & Bimbingan Pemakaian' },
 ];
@@ -37,7 +37,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Kerahasiaan data usaha terjamin aman',
     ],
     deliverablesSummary: 'File Excel / Google Sheets siap pakai · Rekap hitungan rapi',
-    startingPrice: 'Mulai Rp 150.000',
+    startingPrice: 'Mulai Rp 100.000',
   },
   {
     id: 'web-dev',
@@ -54,7 +54,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Mudah ditemukan pelanggan lewat pencarian Google',
     ],
     deliverablesSummary: 'Website siap online · Panduan singkat ganti foto & teks',
-    startingPrice: 'Mulai Rp 300.000',
+    startingPrice: 'Mulai Rp 200.000',
   },
   {
     id: 'data-bi',
@@ -71,7 +71,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Ketahui produk paling laku dan stok yang menipis',
     ],
     deliverablesSummary: 'Halaman grafik laporan pribadi · Panduan cara baca sampai paham',
-    startingPrice: 'Mulai Rp 400.000',
+    startingPrice: 'Mulai Rp 300.000',
   },
   {
     id: 'data-labeling',
@@ -88,24 +88,24 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Siap dipakai untuk katalog toko maupun sistem pintar',
     ],
     deliverablesSummary: 'Folder & tabel data terkelompok · Format Excel / CSV standar',
-    startingPrice: 'Mulai Rp 150.000',
+    startingPrice: 'Mulai Rp 100.000',
   },
   {
-    id: 'ai-automation',
+    id: 'ai-ml',
     code: '05',
-    title: 'Balas Chat WhatsApp Otomatis',
-    tagline: 'Layani pertanyaan calon pembeli 24 jam nonstop',
+    title: 'Jasa Pembuatan AI (Klasifikasi, Clustering & Prediksi)',
+    tagline: 'Ubah data usaha menjadi pengelompokan & ramalan yang tepat',
     description:
-      'Asisten chat ramah yang otomatis menjawab pertanyaan harga, cara pesan, dan jam buka toko saat Anda sedang sibuk atau beristirahat.',
+      'Bangun sistem pintar dari data Anda untuk mengelompokkan pelanggan (clustering), memilah kategori otomatis (klasifikasi), serta memprediksi penjualan dan kebutuhan stok.',
     iconName: 'Cpu',
     category: 'ai',
     highlights: [
-      'Respon cepat dalam hitungan detik agar pembeli tidak kabur',
-      'Menjawab daftar harga, lokasi, dan info stok otomatis',
-      'Notifikasi langsung ke HP Anda saat ada pesanan serius',
+      'Klasifikasi otomatis: pilah kategori produk, ulasan, atau dokumen',
+      'Clustering: kelompokkan tipe pembeli agar promosi lebih tepat sasaran',
+      'Prediksi cerdas: perkirakan tren omzet dan stok barang bulan depan',
     ],
-    deliverablesSummary: 'Sistem balas otomatis di WhatsApp · Uji coba sampai lancar',
-    startingPrice: 'Mulai Rp 600.000',
+    deliverablesSummary: 'Model AI siap pakai · Hasil uji akurasi · Panduan penggunaan',
+    startingPrice: 'Mulai Rp 400.000',
   },
 ];
 
@@ -123,7 +123,7 @@ export const ADVANTAGES_DATA: Advantage[] = [
     title: 'Biaya Terbuka dari Awal',
     description:
       'Rincian biaya disepakati bersama sebelum pengerjaan dimulai. Tidak ada tagihan tambahan yang mendadak muncul di tengah jalan.',
-    stat: 'Mulai Rp 150 rb',
+    stat: 'Mulai Rp 100 rb',
     statLabel: 'Terjangkau untuk UMKM hingga bisnis mapan',
   },
   {

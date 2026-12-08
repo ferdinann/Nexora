@@ -16,7 +16,7 @@ const SERVICE_LABEL_MAP: Record<string, string> = {
   'web-dev': 'Pembuatan Website Usaha',
   'data-bi': 'Dashboard & Laporan Bisnis',
   'data-labeling': 'Penyortiran & Pelabelan Data',
-  'ai-automation': 'Balas Chat WhatsApp Otomatis',
+  'ai-ml': 'Jasa Pembuatan AI (Klasifikasi, Clustering & Prediksi)',
   'all': 'Paket Gabungan / Konsultasi Umum',
 };
 

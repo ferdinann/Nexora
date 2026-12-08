@@ -59,11 +59,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     if (estimatorType === 'data-labeling') base = 150000;
     if (estimatorType === 'web-dev') base = 300000;
     if (estimatorType === 'data-bi') base = 400000;
-    if (estimatorType === 'ai-automation') base = 600000;
+    if (estimatorType === 'ai-ml') base = 600000;
 
     if (scale === 'business') base *= 1.8;
     if (scale === 'enterprise') base *= 3.2;
-    if (includeAI && estimatorType !== 'ai-automation') base += 500000;
+    if (includeAI && estimatorType !== 'ai-ml') base += 500000;
 
     const formatRupiah = (amount: number) => {
       if (amount >= 1000000) {
@@ -79,7 +79,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   const getCategoryLabel = (cat: 'web' | 'data' | 'ai') => {
     if (cat === 'data') return 'Kelola Data';
     if (cat === 'web') return 'Website';
-    return 'Chat Otomatis';
+    return 'AI & Prediksi';
   };
 
   const filteredServices = SERVICES_DATA.filter((svc) => {
@@ -153,7 +153,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 { id: 'all', label: `Semua (${SERVICES_DATA.length})` },
                 { id: 'data', label: 'Kelola Data' },
                 { id: 'web', label: 'Website Usaha' },
-                { id: 'ai', label: 'Balas Chat Otomatis' },
+                { id: 'ai', label: 'AI & Prediksi' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -335,7 +335,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       { id: 'web-dev', label: 'Pembuatan Website (Mulai Rp 300 rb)' },
                       { id: 'data-bi', label: 'Dashboard Laporan HP (Mulai Rp 400 rb)' },
                       { id: 'data-labeling', label: 'Sortir & Label Data (Mulai Rp 150 rb)' },
-                      { id: 'ai-automation', label: 'Balas Chat Otomatis (Mulai Rp 600 rb)' },
+                      { id: 'ai-ml', label: 'Pembuatan AI Klasifikasi & Prediksi (Mulai Rp 600 rb)' },
                     ].map((opt) => (
                       <button
                         key={opt.id}
@@ -343,7 +343,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                         onClick={() => {
                           const nextId = opt.id as ServiceId;
                           setEstimatorType(nextId);
-                          if (nextId === 'ai-automation') {
+                          if (nextId === 'ai-ml') {
                             setIncludeAI(false);
                           }
                         }}
@@ -385,7 +385,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   </div>
                 </div>
 
-                {estimatorType !== 'ai-automation' && (
+                {estimatorType !== 'ai-ml' && (
                   <div>
                     <label className="flex items-start gap-3 cursor-pointer p-4 rounded-lg bg-white border border-stone-200 hover:border-stone-300">
                       <input
@@ -396,10 +396,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       />
                       <div className="text-xs sm:text-sm">
                         <span className="text-stone-900 font-semibold block">
-                          Tambahkan Balas Chat WhatsApp Otomatis (+Rp 500 rb)
+                          Tambahkan Fitur AI Klasifikasi / Prediksi (+Rp 500 rb)
                         </span>
                         <span className="text-stone-600">
-                          Membantu menjawab pertanyaan harga dan stok secara otomatis 24 jam
+                          Membantu mengelompokkan pelanggan atau memperkirakan tren penjualan &amp; stok secara otomatis
                         </span>
                       </div>
                     </label>
@@ -444,7 +444,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 <button
                   type="button"
                   onClick={() => {
-                    const effectiveIncludeAI = includeAI && estimatorType !== 'ai-automation';
+                    const effectiveIncludeAI = includeAI && estimatorType !== 'ai-ml';
                     const estimatedRange = getEstimatedRange();
                     const estimatedTimeline = getEstimatedTimeline();
                     const scaleLabels: Record<'mvp' | 'business' | 'enterprise', string> = {
@@ -458,7 +458,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       `Hasil perkiraan biaya:`,
                       `• Layanan: ${serviceName}`,
                       `• Skala: ${scaleLabels[scale]}`,
-                      effectiveIncludeAI ? '• Tambahan: Balas Chat WhatsApp Otomatis' : null,
+                      effectiveIncludeAI ? '• Tambahan: Fitur AI Klasifikasi / Prediksi' : null,
                       `• Perkiraan biaya: ${estimatedRange} (${estimatedTimeline})`,
                     ]
                       .filter(Boolean)

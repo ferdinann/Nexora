@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
             </a>
 
             <p className="text-sm text-stone-600 leading-relaxed max-w-sm">
-              Partner praktis untuk pembuatan website usaha, jasa perapian data Excel dan laporan penjualan di HP.
+              Partner praktis untuk pembuatan website usaha, jasa perapian data Excel, laporan penjualan di HP, dan pembuatan AI untuk klasifikasi, clustering, serta prediksi.
             </p>
           </div>
 
@@ -93,6 +93,21 @@ export const Footer: React.FC = () => {
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
                   Penyortiran &amp; Pelabelan Data
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#layanan"
+                  onClick={() =>
+                    trackEvent('navigation_click', {
+                      target: '#layanan',
+                      label: 'Jasa Pembuatan AI (Klasifikasi, Clustering & Prediksi)',
+                      location: 'footer_services',
+                    })
+                  }
+                  className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
+                >
+                  AI Klasifikasi, Clustering &amp; Prediksi
                 </a>
               </li>
             </ul>

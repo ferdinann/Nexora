@@ -1,4 +1,4 @@
-export type ServiceId = 'web-dev' | 'data-entry' | 'data-bi' | 'data-labeling' | 'ai-automation';
+export type ServiceId = 'web-dev' | 'data-entry' | 'data-bi' | 'data-labeling' | 'ai-ml';
 
 export interface ServiceItem {
   id: ServiceId;

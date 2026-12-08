@@ -32,6 +32,7 @@ const SERVICE_LABEL_MAP: Record<string, string> = {
   'web-dev': 'Pembuatan Website Usaha',
   'data-bi': 'Dashboard & Laporan Bisnis',
   'data-labeling': 'Penyortiran & Pelabelan Data',
+  'ai-ml': 'Jasa Pembuatan AI (Klasifikasi, Clustering & Prediksi)',
   'all': 'Paket Gabungan / Konsultasi Umum',
 };
 
@@ -227,7 +228,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ serviceSelection
     const profileText = `
 =================================================================
 NEXORA - RINGKASAN LAYANAN & ESTIMASI BIAYA
-Partner Praktis Website, Data & Chat Otomatis untuk Usaha Anda
+Partner Praktis Website, Data & AI Bisnis untuk Usaha Anda
 =================================================================
 
 KONTAK LANGSUNG:
@@ -589,6 +590,7 @@ GARANSI & PENDAMPINGAN:
                         <option value="web-dev">Pembuatan Website Usaha</option>
                         <option value="data-bi">Dashboard &amp; Laporan Bisnis</option>
                         <option value="data-labeling">Penyortiran &amp; Pelabelan Data</option>
+                        <option value="ai-ml">Jasa Pembuatan AI (Klasifikasi, Clustering &amp; Prediksi)</option>
                         <option value="all">Paket Gabungan / Belum Yakin</option>
                       </select>
                     </div>

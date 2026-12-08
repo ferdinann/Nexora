@@ -23,14 +23,14 @@ export const Hero: React.FC<HeroProps> = ({ onConsultClick }) => {
             id="hero-headline"
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-stone-900 leading-[1.15]"
           >
-            Urus Website, Data Excel, dan Chat Usaha Jadi Lebih Praktis.
+            Urus Website, Data Excel, dan AI Bisnis Jadi Lebih Praktis.
           </h1>
 
           <p
             id="hero-subheadline"
             className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl"
           >
-            Tidak perlu pusing istilah IT yang rumit. Kami bantu buatkan website toko, merapikan catatan data harian, menyajikan laporan omzet di HP, hingga balas chat WhatsApp pelanggan secara otomatis.
+            Tidak perlu pusing istilah IT yang rumit. Kami bantu buatkan website toko, merapikan catatan data harian, menyajikan laporan omzet di HP, hingga membuat AI untuk klasifikasi, clustering, dan prediksi usaha Anda.
           </p>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
