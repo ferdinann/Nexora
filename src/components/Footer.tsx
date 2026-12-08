@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
             </a>
 
             <p className="text-sm text-stone-600 leading-relaxed max-w-sm">
-              Partner praktis untuk pembuatan website usaha, jasa perapian data Excel, laporan penjualan di HP, dan asisten balas chat otomatis.
+              Partner praktis untuk pembuatan website usaha, jasa perapian data Excel dan laporan penjualan di HP.
             </p>
           </div>
 
