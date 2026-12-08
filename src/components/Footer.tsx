@@ -95,21 +95,6 @@ export const Footer: React.FC = () => {
                   Penyortiran &amp; Pelabelan Data
                 </a>
               </li>
-              <li>
-                <a
-                  href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Balas Chat WhatsApp Otomatis',
-                      location: 'footer_services',
-                    })
-                  }
-                  className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
-                >
-                  Balas Chat Otomatis 24 Jam
-                </a>
-              </li>
             </ul>
           </div>
 
