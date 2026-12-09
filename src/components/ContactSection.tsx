@@ -3,15 +3,19 @@ import {
   Mail,
   Phone,
   MessageSquare,
-  CheckCircle2,
   Clock,
   MapPin,
   Download,
   AlertCircle,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { AGENCY_INFO, SERVICES_DATA } from '../data';
 import { ServiceSelection } from '../types';
 import { trackEvent } from '../lib/analytics';
+import { RoughHighlight } from './motion/RoughHighlight';
+import { LottiePlayer } from './motion/LottiePlayer';
+import { CHECK_SUCCESS_LOTTIE } from '../animations/lottieData';
+import { Reveal } from './motion/MotionPrimitives';
 
 interface ContactSectionProps {
   serviceSelection?: ServiceSelection | null;
@@ -271,28 +275,31 @@ GARANSI & PENDAMPINGAN:
   };
 
   return (
-    <section id="kontak" className="scroll-mt-16 py-16 lg:py-24 bg-white">
+    <section id="kontak" className="scroll-mt-16 py-12 sm:py-16 lg:py-24 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-2xl space-y-2 mb-10">
+        <Reveal className="max-w-2xl space-y-2 mb-8 sm:mb-10">
           <p className="text-sm font-medium text-blue-700">
             Konsultasi &amp; Kontak
           </p>
           <h2
             id="contact-heading"
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 leading-snug"
           >
-            Tanya Dulu Gratis, Tanpa Harus Langsung Pesan
+            <RoughHighlight type="underline" color="#1D4ED8" strokeWidth={2.5} padding={1} delay={460}>
+              Tanya Dulu Gratis
+            </RoughHighlight>
+            , Tanpa Harus Langsung Pesan
           </h2>
           <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
             Ceritakan saja kebutuhan usaha atau masalah pencatatan Anda. Kami siap membantu mencarikan cara yang paling praktis dan sesuai anggaran.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Left Column: Direct Info & WhatsApp Fast Track */}
           <div className="lg:col-span-5">
-            <div className="h-full p-6 sm:p-8 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between space-y-6">
+            <div className="h-full p-5 sm:p-8 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between space-y-6">
               <div className="space-y-6">
                 <div className="space-y-1.5">
                   <h3 className="text-lg font-bold text-stone-900">Hubungi Langsung</h3>
@@ -394,12 +401,20 @@ GARANSI & PENDAMPINGAN:
 
           {/* Right Column: Minimalist Consultation Form -> Direct WhatsApp */}
           <div className="lg:col-span-7">
-            <div className="h-full p-6 sm:p-8 rounded-xl bg-stone-50 border border-stone-200">
+            <div className="h-full p-5 sm:p-8 rounded-xl bg-stone-50 border border-stone-200">
               {submitted && submittedSnapshot ? (
-                <div className="py-8 text-center space-y-5">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className="py-6 sm:py-8 text-center space-y-5"
+                >
+                  <LottiePlayer
+                    animationData={CHECK_SUCCESS_LOTTIE}
+                    loop={false}
+                    className="w-20 h-20 mx-auto"
+                    ariaLabel="Pesan WhatsApp siap dikirim"
+                  />
                   <div className="space-y-2">
                     <h3 className="text-xl font-bold text-stone-900">
                       Pesan WhatsApp Siap Dikirim!
@@ -413,43 +428,43 @@ GARANSI & PENDAMPINGAN:
                     </p>
                   </div>
 
-                  <div className="max-w-md mx-auto text-left bg-white border border-stone-200 rounded-lg p-4 text-xs sm:text-sm space-y-1.5 text-stone-700">
+                  <div className="max-w-md mx-auto text-left bg-white border border-stone-200 rounded-lg p-4 text-xs sm:text-sm space-y-2 text-stone-700">
                     <div className="flex justify-between gap-3">
-                      <span className="text-stone-500">Nama</span>
-                      <span className="font-semibold text-stone-900 text-right">
+                      <span className="text-stone-500 shrink-0">Nama</span>
+                      <span className="font-semibold text-stone-900 text-right min-w-0 break-words">
                         {submittedSnapshot.name}
                       </span>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <span className="text-stone-500">WhatsApp</span>
-                      <span className="font-medium text-stone-900 text-right tabular-nums">
+                      <span className="text-stone-500 shrink-0">WhatsApp</span>
+                      <span className="font-medium text-stone-900 text-right tabular-nums min-w-0 break-all">
                         {submittedSnapshot.whatsapp}
                       </span>
                     </div>
                     {submittedSnapshot.email && (
                       <div className="flex justify-between gap-3">
-                        <span className="text-stone-500">Email</span>
-                        <span className="font-medium text-stone-900 text-right break-all">
+                        <span className="text-stone-500 shrink-0">Email</span>
+                        <span className="font-medium text-stone-900 text-right min-w-0 break-all">
                           {submittedSnapshot.email}
                         </span>
                       </div>
                     )}
                     <div className="flex justify-between gap-3">
-                      <span className="text-stone-500">Layanan</span>
-                      <span className="font-medium text-stone-900 text-right">
+                      <span className="text-stone-500 shrink-0">Layanan</span>
+                      <span className="font-medium text-stone-900 text-right min-w-0 break-words">
                         {submittedSnapshot.serviceLabel}
                       </span>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <span className="text-stone-500">Waktu</span>
-                      <span className="font-medium text-stone-900 text-right">
+                      <span className="text-stone-500 shrink-0">Waktu</span>
+                      <span className="font-medium text-stone-900 text-right min-w-0 break-words">
                         {submittedSnapshot.timelineLabel}
                       </span>
                     </div>
                     {submittedSnapshot.message && (
                       <div className="pt-2 mt-2 border-t border-stone-200 space-y-1">
                         <span className="text-stone-500 block">Kebutuhan Usaha</span>
-                        <p className="text-stone-900 whitespace-pre-wrap leading-relaxed">
+                        <p className="text-stone-900 whitespace-pre-wrap leading-relaxed break-words">
                           {submittedSnapshot.message}
                         </p>
                       </div>
@@ -511,7 +526,7 @@ GARANSI & PENDAMPINGAN:
                       <span>Atau kirim salinan juga lewat Aplikasi Email</span>
                     </a>
                   </div>
-                </div>
+                </motion.div>
               ) : (
                 <form
                   id="consultation-form"
@@ -600,7 +615,7 @@ GARANSI & PENDAMPINGAN:
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
                       Kapan Rencananya Ingin Dimulai?
                     </label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
                       {[
                         { id: 'segera', label: 'Segera (< 1 Mgg)' },
                         { id: '1-bulan', label: 'Bulan Ini' },
@@ -610,7 +625,7 @@ GARANSI & PENDAMPINGAN:
                           key={t.id}
                           type="button"
                           onClick={() => setTimeline(t.id)}
-                          className={`py-2.5 px-3 rounded-lg text-xs font-medium border text-center transition-colors cursor-pointer ${
+                          className={`min-h-[44px] py-2.5 px-3 rounded-lg text-xs font-medium border text-center transition-colors cursor-pointer ${
                             timeline === t.id
                               ? 'bg-blue-700 border-blue-700 text-white'
                               : 'bg-white border-stone-300 text-stone-700 hover:border-stone-400'

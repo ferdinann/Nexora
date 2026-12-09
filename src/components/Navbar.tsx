@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { trackEvent } from '../lib/analytics';
 
 interface NavbarProps {
@@ -45,18 +46,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
           : 'bg-stone-50/95 border-b border-stone-200/70'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           id="brand-logo"
           href="#hero"
-          onClick={() =>
+          onClick={() => {
+            setMobileMenuOpen(false);
             trackEvent('navigation_click', {
               nav_label: 'Brand Logo',
               target_section: '#hero',
               location: 'navbar',
-            })
-          }
+            });
+          }}
           className="text-xl font-extrabold tracking-tight text-stone-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded"
         >
           Nexora
@@ -105,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
           id="mobile-menu-toggle"
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-stone-700 hover:text-stone-900 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-blue-700"
+          className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-stone-700 hover:text-stone-900 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-blue-700 cursor-pointer"
           aria-label={mobileMenuOpen ? 'Tutup Menu Navigasi' : 'Buka Menu Navigasi'}
           aria-expanded={mobileMenuOpen}
         >
@@ -114,50 +116,56 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-nav-menu"
-          className="md:hidden bg-white border-b border-stone-200 px-4 py-4 space-y-2"
-        >
-          <nav className="flex flex-col">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-nav-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden bg-white border-b border-stone-200 shadow-lg px-4 py-4 space-y-2"
+          >
+            <nav className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => {
+                    trackEvent('navigation_click', {
+                      nav_label: link.label,
+                      target_section: link.href,
+                      location: 'mobile_navbar',
+                    });
+                    setMobileMenuOpen(false);
+                  }}
+                  className="min-h-[44px] flex items-center px-3 py-2.5 text-base font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-50 rounded-lg transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="pt-2 border-t border-stone-200">
+              <button
+                id="mobile-navbar-cta"
+                type="button"
                 onClick={() => {
-                  trackEvent('navigation_click', {
-                    nav_label: link.label,
-                    target_section: link.href,
+                  trackEvent('cta_click', {
+                    button_name: 'Konsultasi Gratis',
                     location: 'mobile_navbar',
                   });
                   setMobileMenuOpen(false);
+                  onConsultClick();
                 }}
-                className="px-3 py-3 text-base font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-50 rounded-lg transition-colors"
+                className="w-full min-h-[46px] py-3 px-4 text-base font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors cursor-pointer"
               >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="pt-2 border-t border-stone-200">
-            <button
-              id="mobile-navbar-cta"
-              type="button"
-              onClick={() => {
-                trackEvent('cta_click', {
-                  button_name: 'Konsultasi Gratis',
-                  location: 'mobile_navbar',
-                });
-                setMobileMenuOpen(false);
-                onConsultClick();
-              }}
-              className="w-full py-3 px-4 text-base font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors cursor-pointer"
-            >
-              Konsultasi Gratis
-            </button>
-          </div>
-        </div>
-      )}
+                Konsultasi Gratis
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

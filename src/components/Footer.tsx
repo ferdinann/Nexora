@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   return (
     <footer id="main-footer" className="bg-stone-50 border-t border-stone-200 text-stone-600">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Col 1: Brand & Mission */}
           <div className="lg:col-span-4 space-y-3">
             <a
@@ -229,7 +229,7 @@ export const Footer: React.FC = () => {
                   });
                 }}
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:text-blue-700 hover:border-blue-300 transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:text-blue-700 hover:border-blue-300 transition-colors cursor-pointer"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -244,7 +244,7 @@ export const Footer: React.FC = () => {
                   });
                 }}
                 aria-label="GitHub"
-                className="w-9 h-9 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:text-stone-900 hover:border-stone-400 transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:text-stone-900 hover:border-stone-400 transition-colors cursor-pointer"
               >
                 <Github className="w-4 h-4" />
               </a>
@@ -258,7 +258,7 @@ export const Footer: React.FC = () => {
                   });
                 }}
                 aria-label="WhatsApp"
-                className="w-9 h-9 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:text-emerald-700 hover:border-emerald-300 transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:text-emerald-700 hover:border-emerald-300 transition-colors cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
               </a>
@@ -266,7 +266,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-stone-500">
           <p>&copy; 2026 Nexora. Seluruh hak cipta dilindungi.</p>
           <p>{AGENCY_INFO.location}</p>
         </div>
