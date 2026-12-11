@@ -42,12 +42,8 @@ export default function App() {
       setAttr('meta[name="thumbnail"]', 'content', ogSquareUrl);
       setAttr('meta[name="twitter:image"]', 'content', ogImageUrl);
 
-      const ogImages = document.querySelectorAll('meta[property="og:image"]');
-      const ogSecureImages = document.querySelectorAll('meta[property="og:image:secure_url"]');
-      if (ogImages[0]) ogImages[0].setAttribute('content', ogImageUrl);
-      if (ogImages[1]) ogImages[1].setAttribute('content', ogSquareUrl);
-      if (ogSecureImages[0]) ogSecureImages[0].setAttribute('content', ogImageUrl);
-      if (ogSecureImages[1]) ogSecureImages[1].setAttribute('content', ogSquareUrl);
+      setAttr('meta[property="og:image"]', 'content', ogImageUrl);
+      setAttr('meta[property="og:image:secure_url"]', 'content', ogImageUrl);
     }
 
     return () => {

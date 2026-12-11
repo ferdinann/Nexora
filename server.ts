@@ -435,6 +435,15 @@ async function startServer() {
     }
   });
 
+  // Serve Open Graph thumbnail & icon assets cleanly with crawler-friendly headers
+  const publicDir = path.join(__dirname, 'public');
+  app.get(['/og-thumbnail.jpg', '/og-thumbnail-square.jpg', '/favicon.svg'], (req: Request, res: Response) => {
+    const fileName = req.path.replace(/^\/+/, '');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.sendFile(path.join(publicDir, fileName));
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
