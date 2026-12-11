@@ -24,6 +24,32 @@ export default function App() {
     initAnalytics();
     trackPageView();
     const cleanupScroll = setupScrollDepthTracking();
+
+    if (typeof window !== 'undefined' && window.location.protocol === 'https:') {
+      const origin = window.location.origin;
+      const fullUrl = `${origin}${window.location.pathname}`;
+      const ogImageUrl = `${origin}/og-thumbnail.jpg`;
+      const ogSquareUrl = `${origin}/og-thumbnail-square.jpg`;
+
+      const setAttr = (selector: string, attr: string, value: string) => {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute(attr, value);
+      };
+
+      setAttr('link[rel="canonical"]', 'href', fullUrl);
+      setAttr('meta[property="og:url"]', 'content', fullUrl);
+      setAttr('meta[name="twitter:url"]', 'content', fullUrl);
+      setAttr('meta[name="thumbnail"]', 'content', ogSquareUrl);
+      setAttr('meta[name="twitter:image"]', 'content', ogImageUrl);
+
+      const ogImages = document.querySelectorAll('meta[property="og:image"]');
+      const ogSecureImages = document.querySelectorAll('meta[property="og:image:secure_url"]');
+      if (ogImages[0]) ogImages[0].setAttribute('content', ogImageUrl);
+      if (ogImages[1]) ogImages[1].setAttribute('content', ogSquareUrl);
+      if (ogSecureImages[0]) ogSecureImages[0].setAttribute('content', ogImageUrl);
+      if (ogSecureImages[1]) ogSecureImages[1].setAttribute('content', ogSquareUrl);
+    }
+
     return () => {
       cleanupScroll();
     };

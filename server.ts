@@ -1,12 +1,14 @@
 import 'dotenv/config';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { Request, Response, NextFunction } from 'express';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import nodemailer from 'nodemailer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const DEFAULT_PUBLIC_ORIGIN = 'https://ais-pre-rfegi3wpcj5knfklafggmi-819680213993.asia-east1.run.app';
 
 const PORT = Number(process.env.PORT) || 3000;
 const RECEIVER_EMAIL = process.env.CONTACT_RECEIVER_EMAIL || 'nexoraofficially0@gmail.com';
@@ -80,16 +82,54 @@ function formatWibTimestamp(date = new Date()): string {
 }
 
 function getSafeOrigin(): string {
-  const raw = process.env.APP_URL || '';
-  try {
-    const parsed = new URL(raw);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-      return parsed.origin;
+  const raw = process.env.APP_URL?.trim() || '';
+  if (raw && raw !== 'MY_APP_URL') {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Fallback below
     }
-  } catch {
-    // Fallback to clean public domain origin
   }
-  return 'https://nexoradigital.app';
+  return DEFAULT_PUBLIC_ORIGIN;
+}
+
+function resolveRequestOrigin(req: Request): string {
+  const rawForwardedHost = req.headers['x-forwarded-host'];
+  const rawHost = Array.isArray(rawForwardedHost)
+    ? rawForwardedHost[0]
+    : rawForwardedHost || req.get('host') || '';
+  const host = rawHost.split(',')[0].trim();
+
+  const isLocalHost =
+    !host ||
+    host.startsWith('localhost') ||
+    host.startsWith('127.0.0.1') ||
+    host.startsWith('0.0.0.0');
+
+  if (!isLocalHost && /^[a-zA-Z0-9.-]+(:\d+)?$/.test(host)) {
+    const rawProto = req.headers['x-forwarded-proto'];
+    const protoCandidate = (
+      Array.isArray(rawProto) ? rawProto[0] : rawProto || req.protocol || 'https'
+    )
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    const proto = protoCandidate === 'http' ? 'http' : 'https';
+    try {
+      return new URL(`${proto}://${host}`).origin;
+    } catch {
+      // Fallback to getSafeOrigin
+    }
+  }
+
+  return getSafeOrigin();
+}
+
+function injectOriginIntoHtml(html: string, origin: string): string {
+  return html.split(DEFAULT_PUBLIC_ORIGIN).join(origin);
 }
 
 async function startServer() {
@@ -401,12 +441,28 @@ async function startServer() {
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
+    app.get(['/', '/index.html'], async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const templatePath = path.join(__dirname, 'index.html');
+        const template = await fs.readFile(templatePath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, template);
+        const finalHtml = injectOriginIntoHtml(transformed, resolveRequestOrigin(req));
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(finalHtml);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distDir = path.join(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    const cachedDistHtml = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', (req: Request, res: Response) => {
+      const finalHtml = injectOriginIntoHtml(cachedDistHtml, resolveRequestOrigin(req));
+      res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(finalHtml);
     });
   }
 
