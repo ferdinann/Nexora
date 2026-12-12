@@ -3,7 +3,28 @@ import { Mail, Phone, MessageSquare, Linkedin, Github } from 'lucide-react';
 import { AGENCY_INFO } from '../data';
 import { trackEvent } from '../lib/analytics';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigateSection?: (sectionHash: string) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
+  const handleSectionLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    target: string,
+    label: string,
+    location: string
+  ) => {
+    trackEvent('navigation_click', {
+      target,
+      label,
+      location,
+    });
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(target);
+    }
+  };
+
   return (
     <footer id="main-footer" className="bg-stone-50 border-t border-stone-200 text-stone-600">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -12,13 +33,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 space-y-3">
             <a
               href="#hero"
-              onClick={() => {
-                trackEvent('navigation_click', {
-                  target: '#hero',
-                  label: 'Brand Logo Footer',
-                  location: 'footer',
-                });
-              }}
+              onClick={(e) => handleSectionLink(e, '#hero', 'Brand Logo Footer', 'footer')}
               className="inline-block text-xl font-extrabold tracking-tight text-stone-900"
             >
               Nexora
@@ -38,12 +53,8 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Jasa Data Entry & Rapikan Data',
-                      location: 'footer_services',
-                    })
+                  onClick={(e) =>
+                    handleSectionLink(e, '#layanan', 'Jasa Data Entry & Rapikan Data', 'footer_services')
                   }
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
@@ -53,12 +64,8 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Pembuatan Website Usaha',
-                      location: 'footer_services',
-                    })
+                  onClick={(e) =>
+                    handleSectionLink(e, '#layanan', 'Pembuatan Website Usaha', 'footer_services')
                   }
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
@@ -68,12 +75,8 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Dashboard & Laporan Bisnis',
-                      location: 'footer_services',
-                    })
+                  onClick={(e) =>
+                    handleSectionLink(e, '#layanan', 'Dashboard & Laporan Bisnis', 'footer_services')
                   }
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
@@ -83,12 +86,8 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Penyortiran & Pelabelan Data',
-                      location: 'footer_services',
-                    })
+                  onClick={(e) =>
+                    handleSectionLink(e, '#layanan', 'Penyortiran & Pelabelan Data', 'footer_services')
                   }
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
@@ -98,12 +97,13 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Jasa Pembuatan AI (Klasifikasi, Clustering & Prediksi)',
-                      location: 'footer_services',
-                    })
+                  onClick={(e) =>
+                    handleSectionLink(
+                      e,
+                      '#layanan',
+                      'Jasa Pembuatan AI (Klasifikasi, Clustering & Prediksi)',
+                      'footer_services'
+                    )
                   }
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
@@ -122,13 +122,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#hero"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#hero',
-                      label: 'Beranda',
-                      location: 'footer_quick_links',
-                    })
-                  }
+                  onClick={(e) => handleSectionLink(e, '#hero', 'Beranda', 'footer_quick_links')}
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
                   Beranda
@@ -137,13 +131,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#layanan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#layanan',
-                      label: 'Daftar Layanan',
-                      location: 'footer_quick_links',
-                    })
-                  }
+                  onClick={(e) => handleSectionLink(e, '#layanan', 'Daftar Layanan', 'footer_quick_links')}
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
                   Daftar Layanan
@@ -152,13 +140,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#keunggulan"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#keunggulan',
-                      label: 'Cara Kerja',
-                      location: 'footer_quick_links',
-                    })
-                  }
+                  onClick={(e) => handleSectionLink(e, '#keunggulan', 'Cara Kerja', 'footer_quick_links')}
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
                   Cara Kerja
@@ -167,13 +149,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#kontak"
-                  onClick={() =>
-                    trackEvent('navigation_click', {
-                      target: '#kontak',
-                      label: 'Kontak',
-                      location: 'footer_quick_links',
-                    })
-                  }
+                  onClick={(e) => handleSectionLink(e, '#kontak', 'Kontak', 'footer_quick_links')}
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors"
                 >
                   Kontak

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
@@ -11,14 +11,28 @@ import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { WhyUsSection } from './components/WhyUsSection';
 import { ContactSection } from './components/ContactSection';
+import { NotFoundPage } from './components/NotFoundPage';
 import { Footer } from './components/Footer';
 import { ScrollProgressBar } from './components/motion/MotionPrimitives';
 import { ServiceId, ServiceSelection } from './types';
 import { AGENCY_INFO } from './data';
 import { initAnalytics, trackPageView, setupScrollDepthTracking, trackEvent } from './lib/analytics';
 
+const DEFAULT_TITLE = 'Nexora – Jasa Website, Data Bisnis & AI Praktis';
+const NOT_FOUND_TITLE = '404 – Halaman Tidak Ditemukan | Nexora';
+
+function isHomePathname(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  return normalized === '/' || normalized === '/index.html';
+}
+
 export default function App() {
   const [serviceSelection, setServiceSelection] = useState<ServiceSelection | null>(null);
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+
+  const isNotFound = !isHomePathname(pathname);
 
   useEffect(() => {
     initAnalytics();
@@ -28,7 +42,7 @@ export default function App() {
     if (typeof window !== 'undefined' && window.location.protocol === 'https:') {
       const origin = window.location.origin;
       const fullUrl = `${origin}${window.location.pathname}`;
-      const ogImageUrl = `${origin}/og-thumbnail.jpg`;
+      const ogImageUrl = `${origin}/thumbnail.jpg`;
       const ogSquareUrl = `${origin}/og-thumbnail-square.jpg`;
 
       const setAttr = (selector: string, attr: string, value: string) => {
@@ -41,25 +55,61 @@ export default function App() {
       setAttr('meta[name="twitter:url"]', 'content', fullUrl);
       setAttr('meta[name="thumbnail"]', 'content', ogSquareUrl);
       setAttr('meta[name="twitter:image"]', 'content', ogImageUrl);
-
       setAttr('meta[property="og:image"]', 'content', ogImageUrl);
       setAttr('meta[property="og:image:secure_url"]', 'content', ogImageUrl);
     }
 
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+
     return () => {
       cleanupScroll();
+      window.removeEventListener('popstate', handlePopState);
     };
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = isNotFound ? NOT_FOUND_TITLE : DEFAULT_TITLE;
+  }, [isNotFound]);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const cleanId = sectionId.replace(/^#/, '');
+    const el = document.getElementById(cleanId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
+
+  const navigateHome = useCallback(
+    (targetHash?: string) => {
+      const cleanId = targetHash ? targetHash.replace(/^#/, '') : '';
+      const nextUrl = cleanId ? `/#${cleanId}` : '/';
+
+      if (typeof window !== 'undefined') {
+        window.history.pushState({}, '', nextUrl);
+        setPathname('/');
+      }
+
+      if (cleanId) {
+        window.setTimeout(() => {
+          scrollToSection(cleanId);
+        }, 60);
+      } else if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [scrollToSection]
+  );
 
   const handleConsultClick = () => {
-    scrollToSection('kontak');
+    if (isNotFound) {
+      navigateHome('#kontak');
+    } else {
+      scrollToSection('kontak');
+    }
   };
 
   const handleSelectService = (serviceId: ServiceId | 'all', note?: string) => {
@@ -75,24 +125,33 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans selection:bg-blue-700 selection:text-white relative overflow-x-clip">
         {/* Top Navbar */}
-        <Navbar onConsultClick={handleConsultClick} />
+        <Navbar
+          onConsultClick={handleConsultClick}
+          onNavigateSection={isNotFound ? navigateHome : undefined}
+        />
 
         {/* Subtle Reading Progress Bar */}
-        <ScrollProgressBar />
+        {!isNotFound && <ScrollProgressBar />}
 
-        {/* Main Content Sections */}
+        {/* Main Content */}
         <main className="flex-1">
-          {/* 1. Hero Section */}
-          <Hero onConsultClick={handleConsultClick} />
+          {isNotFound ? (
+            <NotFoundPage onGoHome={navigateHome} requestedPath={pathname} />
+          ) : (
+            <>
+              {/* 1. Hero Section */}
+              <Hero onConsultClick={handleConsultClick} />
 
-          {/* 2. Services & Pricing Section */}
-          <ServicesSection onSelectService={handleSelectService} />
+              {/* 2. Services & Pricing Section */}
+              <ServicesSection onSelectService={handleSelectService} />
 
-          {/* 3. Why Us & Simple Workflow Section */}
-          <WhyUsSection onConsultClick={handleConsultClick} />
+              {/* 3. Why Us & Simple Workflow Section */}
+              <WhyUsSection onConsultClick={handleConsultClick} />
 
-          {/* 4. Contact & Consultation Section */}
-          <ContactSection serviceSelection={serviceSelection} />
+              {/* 4. Contact & Consultation Section */}
+              <ContactSection serviceSelection={serviceSelection} />
+            </>
+          )}
         </main>
 
         {/* Floating WhatsApp Quick Consultation Action Button */}
@@ -125,7 +184,7 @@ export default function App() {
         </motion.aside>
 
         {/* Footer */}
-        <Footer />
+        <Footer onNavigateSection={isNotFound ? navigateHome : undefined} />
       </div>
     </MotionConfig>
   );

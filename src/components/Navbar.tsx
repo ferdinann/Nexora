@@ -5,9 +5,10 @@ import { trackEvent } from '../lib/analytics';
 
 interface NavbarProps {
   onConsultClick: () => void;
+  onNavigateSection?: (sectionHash: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onConsultClick, onNavigateSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -37,6 +38,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
     { label: 'Kontak', href: '#kontak' },
   ];
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, label: string, location: string) => {
+    trackEvent('navigation_click', {
+      nav_label: label,
+      target_section: href,
+      location,
+    });
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(href);
+    }
+  };
+
   return (
     <header
       id="main-navbar"
@@ -51,13 +64,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
         <a
           id="brand-logo"
           href="#hero"
-          onClick={() => {
+          onClick={(e) => {
             setMobileMenuOpen(false);
-            trackEvent('navigation_click', {
-              nav_label: 'Brand Logo',
-              target_section: '#hero',
-              location: 'navbar',
-            });
+            handleLinkClick(e, '#hero', 'Brand Logo', 'navbar');
           }}
           className="text-xl font-extrabold tracking-tight text-stone-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded"
         >
@@ -70,13 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
             <a
               key={link.label}
               href={link.href}
-              onClick={() =>
-                trackEvent('navigation_click', {
-                  nav_label: link.label,
-                  target_section: link.href,
-                  location: 'navbar',
-                })
-              }
+              onClick={(e) => handleLinkClick(e, link.href, link.label, 'navbar')}
               className="text-sm font-medium text-stone-600 hover:text-stone-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded"
             >
               {link.label}
@@ -131,13 +134,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultClick }) => {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => {
-                    trackEvent('navigation_click', {
-                      nav_label: link.label,
-                      target_section: link.href,
-                      location: 'mobile_navbar',
-                    });
+                  onClick={(e) => {
                     setMobileMenuOpen(false);
+                    handleLinkClick(e, link.href, link.label, 'mobile_navbar');
                   }}
                   className="min-h-[44px] flex items-center px-3 py-2.5 text-base font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-50 rounded-lg transition-colors"
                 >

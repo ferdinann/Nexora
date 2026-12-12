@@ -8,7 +8,7 @@ import nodemailer from 'nodemailer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DEFAULT_PUBLIC_ORIGIN = 'https://ais-pre-rfegi3wpcj5knfklafggmi-819680213993.asia-east1.run.app';
+const DEFAULT_PUBLIC_ORIGIN = 'https://nexora-steel-phi.vercel.app';
 
 const PORT = Number(process.env.PORT) || 3000;
 const RECEIVER_EMAIL = process.env.CONTACT_RECEIVER_EMAIL || 'nexoraofficially0@gmail.com';
@@ -437,12 +437,20 @@ async function startServer() {
 
   // Serve Open Graph thumbnail & icon assets cleanly with crawler-friendly headers
   const publicDir = path.join(__dirname, 'public');
-  app.get(['/og-thumbnail.jpg', '/og-thumbnail-square.jpg', '/favicon.svg'], (req: Request, res: Response) => {
-    const fileName = req.path.replace(/^\/+/, '');
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Cache-Control', 'public, max-age=86400');
-    res.sendFile(path.join(publicDir, fileName));
-  });
+  app.get(
+    ['/thumbnail.jpg', '/og-thumbnail.jpg', '/og-thumbnail-square.jpg', '/favicon.svg'],
+    (req: Request, res: Response) => {
+      const fileName = req.path.replace(/^\/+/, '');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.sendFile(path.join(publicDir, fileName));
+    }
+  );
+
+  const isHomeRoute = (reqPath: string) => {
+    const normalized = reqPath.replace(/\/+$/, '') || '/';
+    return normalized === '/' || normalized === '/index.html';
+  };
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -451,13 +459,27 @@ async function startServer() {
       appType: 'spa',
     });
 
-    app.get(['/', '/index.html'], async (req: Request, res: Response, next: NextFunction) => {
+    app.get('*', async (req: Request, res: Response, next: NextFunction) => {
+      const acceptHeader = req.headers.accept || '';
+      const hasFileExtension = /\.[a-zA-Z0-9]+$/.test(req.path) && !req.path.endsWith('.html');
+      const isInternalVite =
+        req.path.startsWith('/api/') ||
+        req.path.startsWith('/@') ||
+        req.path.startsWith('/src/') ||
+        req.path.startsWith('/node_modules/');
+
+      if (isInternalVite || hasFileExtension || !acceptHeader.includes('text/html')) {
+        next();
+        return;
+      }
+
       try {
         const templatePath = path.join(__dirname, 'index.html');
         const template = await fs.readFile(templatePath, 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, template);
         const finalHtml = injectOriginIntoHtml(transformed, resolveRequestOrigin(req));
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(finalHtml);
+        const statusCode = isHomeRoute(req.path) ? 200 : 404;
+        res.status(statusCode).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(finalHtml);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         next(err);
@@ -471,7 +493,8 @@ async function startServer() {
     app.use(express.static(distDir, { index: false }));
     app.get('*', (req: Request, res: Response) => {
       const finalHtml = injectOriginIntoHtml(cachedDistHtml, resolveRequestOrigin(req));
-      res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(finalHtml);
+      const statusCode = isHomeRoute(req.path) ? 200 : 404;
+      res.status(statusCode).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(finalHtml);
     });
   }
 
